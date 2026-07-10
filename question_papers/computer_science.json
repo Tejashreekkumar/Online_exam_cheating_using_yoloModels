@@ -1,0 +1,111 @@
+{
+  "subject": "Computer Science",
+  "exam_code": "CS401",
+  "duration": "3 Hours",
+  "max_marks": 100,
+  "date": "2025-04-18",
+  "instructions": [
+    "Attempt ALL questions in Section A.",
+    "Attempt any FOUR questions from Section B.",
+    "Pseudocode or any high-level language is acceptable for algorithms.",
+    "Clearly state any assumptions made.",
+    "Time and space complexity must be stated for all algorithms."
+  ],
+  "sections": [
+    {
+      "name": "Section A — Core Concepts (40 Marks)",
+      "questions": [
+        {
+          "no": 1,
+          "marks": 10,
+          "question": "Data Structures",
+          "parts": [
+            "(a) Write an algorithm for QuickSort. Trace it on the array [64, 25, 12, 22, 11]. State its best, worst, and average case time complexity. [5 marks]",
+            "(b) Convert the infix expression A*(B+C)/D−E to postfix using a stack. Show all stack states. [5 marks]"
+          ]
+        },
+        {
+          "no": 2,
+          "marks": 10,
+          "question": "Operating Systems",
+          "parts": [
+            "(a) Explain the Banker's Algorithm for deadlock avoidance with an example. [5 marks]",
+            "(b) Compare paging and segmentation in memory management. Which is more efficient and why? [5 marks]"
+          ]
+        },
+        {
+          "no": 3,
+          "marks": 10,
+          "question": "Computer Networks",
+          "parts": [
+            "(a) Explain the OSI 7-layer model. What are the functions of the Data Link Layer and Network Layer? [5 marks]",
+            "(b) What is subnetting? Given IP address 192.168.10.0/24, divide it into 4 equal subnets. List the subnet addresses, host ranges, and broadcast addresses. [5 marks]"
+          ]
+        },
+        {
+          "no": 4,
+          "marks": 10,
+          "question": "Database Systems",
+          "parts": [
+            "(a) Define 1NF, 2NF, and 3NF with examples. Why is normalization important? [5 marks]",
+            "(b) Write SQL queries for: (i) Find students scoring above 80 marks (ii) Count students per department (iii) Find second highest salary from Employee table. [5 marks]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Section B — Advanced Topics (60 Marks)",
+      "questions": [
+        {
+          "no": 5,
+          "marks": 15,
+          "question": "Algorithms & Complexity",
+          "parts": [
+            "(a) Explain Dijkstra's shortest path algorithm. Apply it to find the shortest path from vertex A in the given weighted graph: A-B(4), A-C(2), B-D(5), C-B(1), C-D(8), D-E(2), B-E(6). [8 marks]",
+            "(b) What is the Travelling Salesman Problem? Is it NP-complete? Explain with proof and give a greedy approximation. [7 marks]"
+          ]
+        },
+        {
+          "no": 6,
+          "marks": 15,
+          "question": "Compiler Design",
+          "parts": [
+            "(a) Describe the phases of a compiler with a block diagram. Distinguish between compile-time and run-time errors. [5 marks]",
+            "(b) Write the grammar for arithmetic expressions and construct the parse tree for: a + b * c − d. Identify ambiguity if any. [5 marks]",
+            "(c) Explain LL(1) parsing. Construct the FIRST and FOLLOW sets for the grammar: E → TE' | E' → +TE' | ε | T → FT' | T' → *FT' | ε | F → (E) | id. [5 marks]"
+          ]
+        },
+        {
+          "no": 7,
+          "marks": 15,
+          "question": "Artificial Intelligence & Machine Learning",
+          "parts": [
+            "(a) Explain supervised vs unsupervised learning with examples. What is overfitting and how can it be avoided? [5 marks]",
+            "(b) Describe the architecture of a Convolutional Neural Network (CNN). How is it used for image classification? [5 marks]",
+            "(c) What is the difference between precision and recall? Calculate both for: TP=50, FP=10, FN=5, TN=35. Also compute F1-score. [5 marks]"
+          ]
+        },
+        {
+          "no": 8,
+          "marks": 15,
+          "question": "Software Engineering",
+          "parts": [
+            "(a) Compare Waterfall and Agile models. When would you prefer Agile over Waterfall? [5 marks]",
+            "(b) What is UML? Draw a class diagram for a Library Management System showing relationships between Book, Member, Librarian, and Issue. [5 marks]",
+            "(c) Explain software testing types: unit, integration, system, and acceptance testing. What is regression testing? [5 marks]"
+          ]
+        },
+        {
+          "no": 9,
+          "marks": 15,
+          "question": "Cybersecurity",
+          "parts": [
+            "(a) Explain RSA encryption with a worked example (use small prime numbers p=5, q=11). Encrypt the message M=7. [7 marks]",
+            "(b) What are SQL injection attacks? How can they be prevented? Give code examples of vulnerable and secure code. [5 marks]",
+            "(c) Distinguish between symmetric and asymmetric key cryptography. Give real-world applications of each. [3 marks]"
+          ]
+        }
+      ]
+    }
+  ]
+}

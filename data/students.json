@@ -1,0 +1,46 @@
+[
+  {
+    "id": "STU001",
+    "username": "alice_johnson",
+    "password": "pass123",
+    "name": "Alice Johnson",
+    "email": "alice@university.edu",
+    "exam": "Mathematics",
+    "roll_number": "CS2021001",
+    "department": "Computer Science",
+    "registered_at": "2024-01-15T09:00:00"
+  },
+  {
+    "id": "STU002",
+    "username": "bob_smith",
+    "password": "pass456",
+    "name": "Bob Smith",
+    "email": "bob@university.edu",
+    "exam": "Physics",
+    "roll_number": "PH2021002",
+    "department": "Physics",
+    "registered_at": "2024-01-15T09:05:00"
+  },
+  {
+    "id": "STU003",
+    "username": "carol_davis",
+    "password": "pass789",
+    "name": "Carol Davis",
+    "email": "carol@university.edu",
+    "exam": "Chemistry",
+    "roll_number": "CH2021003",
+    "department": "Chemistry",
+    "registered_at": "2024-01-15T09:10:00"
+  },
+  {
+    "id": "STU004",
+    "username": "david_lee",
+    "password": "pass321",
+    "name": "David Lee",
+    "email": "david@university.edu",
+    "exam": "Computer Science",
+    "roll_number": "CS2021004",
+    "department": "Computer Science",
+    "registered_at": "2024-01-15T09:15:00"
+  }
+]

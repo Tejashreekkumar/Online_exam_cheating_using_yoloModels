@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | AI ProctorGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-page">
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-eye"></i><span>AI ProctorGuard</span></div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+      <a href="{{ url_for('cctv') }}"><i class="fas fa-video"></i> CCTV</a>
+      <a href="{{ url_for('admin_students') }}"><i class="fas fa-users"></i> Students</a>
+      <a href="{{ url_for('dashboard') }}" class="active"><i class="fas fa-chart-bar"></i> Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-header">
+      <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-outline" onclick="refreshDashboard()"><i class="fas fa-sync"></i> Refresh</button>
+        <button class="btn btn-sm btn-outline" onclick="exportLogs()"><i class="fas fa-download"></i> Export Logs</button>
+        <button class="btn btn-sm btn-red" onclick="clearLogs()"><i class="fas fa-trash"></i> Clear Logs</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ total_alerts }}</span>
+          <span class="kpi-lbl">Total Alerts</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-users"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ total_students }}</span>
+          <span class="kpi-lbl">Registered Students</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-mobile-alt"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ detection_counts.get('cell phone', detection_counts.get('phone', 0)) }}</span>
+          <span class="kpi-lbl">Phone Detections</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon orange"><i class="fas fa-book"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ detection_counts.get('book', detection_counts.get('notebook', 0)) }}</span>
+          <span class="kpi-lbl">Book Detections</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-users"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ detection_counts.get('Multiple Persons', 0) }}</span>
+          <span class="kpi-lbl">Multi-Person</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card wide">
+        <h3><i class="fas fa-chart-bar"></i> Detection Frequency by Object</h3>
+        <canvas id="detections-chart" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3><i class="fas fa-chart-pie"></i> Alert Distribution</h3>
+        <canvas id="pie-chart" height="200"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3><i class="fas fa-users"></i> Alerts by Student</h3>
+        <canvas id="student-chart" height="160"></canvas>
+      </div>
+      <div class="chart-card wide">
+        <h3><i class="fas fa-stream"></i> Alerts Over Time</h3>
+        <canvas id="timeline-chart" height="160"></canvas>
+      </div>
+    </div>
+
+    <div class="logs-section">
+      <h3><i class="fas fa-list"></i> Recent Detection Logs</h3>
+      <div class="logs-table-wrapper">
+        <table class="logs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Timestamp</th>
+              <th>Student</th>
+              <th>Detected Object</th>
+              <th>Confidence</th>
+              <th>Screenshot</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if recent_logs %}
+              {% for log in recent_logs %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ log.timestamp[:19] if log.timestamp else '—' }}</td>
+                <td>{{ log.student_name or log.student_id or '—' }}</td>
+                <td>
+                  <span class="detect-badge {{ 'badge-red' if 'phone' in (log.detected_object or '').lower() else 'badge-orange' if 'book' in (log.detected_object or '').lower() else 'badge-blue' }}">
+                    {{ log.detected_object or '—' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="conf-bar-wrap">
+                    <div class="conf-bar" style="width:{{ ((log.confidence or 0) * 100)|int }}%"></div>
+                    <span>{{ '%.1f%%' % ((log.confidence or 0) * 100) }}</span>
+                  </div>
+                </td>
+                <td>
+                  {% if log.screenshot %}
+                  <a href="/screenshots/{{ log.screenshot }}" target="_blank" class="screenshot-link">
+                    <i class="fas fa-image"></i> View
+                  </a>
+                  {% else %}
+                  <span class="muted">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="6" class="table-empty"><i class="fas fa-check-circle"></i> No detection events recorded</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script>
+    const detectionData = {{ detection_counts | tojson }};
+    const studentData = {{ student_alerts | tojson }};
+    const hourlyData = {{ hourly_data | tojson }};
+
+    const chartDefaults = {
+      color: '#c0caf5',
+      font: { family: 'system-ui, sans-serif', size: 12 }
+    };
+    Chart.defaults.color = chartDefaults.color;
+    Chart.defaults.font = chartDefaults.font;
+
+    const gridColor = 'rgba(255,255,255,0.07)';
+    const neonColors = ['#7aa2f7','#ff6188','#ffd700','#a9dc76','#ab9df2','#ff9248','#78dce8'];
+
+    const labels = Object.keys(detectionData);
+    const values = Object.values(detectionData);
+
+    if (labels.length > 0) {
+      new Chart(document.getElementById('detections-chart'), {
+        type: 'bar',
+        data: {
+          labels, datasets: [{
+            label: 'Detections', data: values,
+            backgroundColor: neonColors.slice(0, labels.length),
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: gridColor } }, y: { grid: { color: gridColor }, beginAtZero: true } } }
+      });
+
+      new Chart(document.getElementById('pie-chart'), {
+        type: 'doughnut',
+        data: {
+          labels, datasets: [{
+            data: values, backgroundColor: neonColors.slice(0, labels.length),
+            borderColor: '#1a1b2e', borderWidth: 2
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    const sLabels = Object.keys(studentData);
+    const sValues = Object.values(studentData);
+    if (sLabels.length > 0) {
+      new Chart(document.getElementById('student-chart'), {
+        type: 'bar',
+        data: {
+          labels: sLabels, datasets: [{
+            label: 'Alerts', data: sValues,
+            backgroundColor: '#7aa2f7', borderRadius: 6
+          }]
+        },
+        options: { responsive: true, indexAxis: 'y',
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: gridColor }, beginAtZero: true }, y: { grid: { color: gridColor } } } }
+      });
+    }
+
+    const hLabels = Object.keys(hourlyData).slice(-20);
+    const hValues = hLabels.map(k => hourlyData[k]);
+    if (hLabels.length > 0) {
+      new Chart(document.getElementById('timeline-chart'), {
+        type: 'line',
+        data: {
+          labels: hLabels, datasets: [{
+            label: 'Alerts', data: hValues,
+            borderColor: '#ff6188', backgroundColor: 'rgba(255,97,136,0.15)',
+            fill: true, tension: 0.4, pointRadius: 4
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: gridColor } }, y: { grid: { color: gridColor }, beginAtZero: true } } }
+      });
+    }
+
+    function refreshDashboard() { window.location.reload(); }
+    function clearLogs() {
+      if (!confirm('Clear all detection logs? This cannot be undone.')) return;
+      fetch('/api/clear_logs', { method: 'POST' })
+        .then(r => r.json()).then(d => { if (d.success) window.location.reload(); });
+    }
+    function exportLogs() {
+      fetch('/api/logs').then(r => r.json()).then(data => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'detection_logs.json';
+        a.click();
+      });
+    }
+  </script>
+</body>
+</html>

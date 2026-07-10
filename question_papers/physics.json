@@ -1,0 +1,104 @@
+{
+  "subject": "Physics",
+  "exam_code": "PHY302",
+  "duration": "3 Hours",
+  "max_marks": 100,
+  "date": "2025-04-16",
+  "instructions": [
+    "Attempt ALL questions from Section A.",
+    "Attempt any FIVE questions from Section B.",
+    "Draw neat, labelled diagrams wherever required.",
+    "Assume g = 9.8 m/s² unless otherwise stated.",
+    "Standard symbols have their usual meaning."
+  ],
+  "sections": [
+    {
+      "name": "Section A — Short Answer (40 Marks)",
+      "questions": [
+        {
+          "no": 1,
+          "marks": 10,
+          "question": "State and prove Gauss's Law. Apply it to find the electric field due to an infinite plane sheet of charge with surface charge density σ.",
+          "parts": []
+        },
+        {
+          "no": 2,
+          "marks": 10,
+          "question": "Derive the expression for the time period of a simple pendulum. How does it change at higher altitudes? Explain with mathematical reasoning.",
+          "parts": []
+        },
+        {
+          "no": 3,
+          "marks": 10,
+          "question": "Explain the phenomenon of interference of light. Derive the conditions for constructive and destructive interference in Young's double slit experiment.",
+          "parts": []
+        },
+        {
+          "no": 4,
+          "marks": 10,
+          "question": "State the laws of thermodynamics. Derive the efficiency of a Carnot engine operating between temperatures T₁ and T₂ (T₁ > T₂).",
+          "parts": []
+        }
+      ]
+    },
+    {
+      "name": "Section B — Descriptive (60 Marks)",
+      "questions": [
+        {
+          "no": 5,
+          "marks": 12,
+          "question": "Mechanics",
+          "parts": [
+            "(a) A body of mass 2 kg is thrown vertically upward with velocity 20 m/s. Find: (i) maximum height reached (ii) time of flight (iii) velocity on return. [6 marks]",
+            "(b) Derive the expression for moment of inertia of a solid cylinder about its central axis. [6 marks]"
+          ]
+        },
+        {
+          "no": 6,
+          "marks": 12,
+          "question": "Electromagnetism",
+          "parts": [
+            "(a) An electron moves with velocity 2×10⁶ m/s in a uniform magnetic field B = 0.5 T perpendicular to the motion. Find the radius of the circular path and the frequency of revolution. [6 marks]",
+            "(b) State Faraday's law of electromagnetic induction and derive the expression for motional EMF. [6 marks]"
+          ]
+        },
+        {
+          "no": 7,
+          "marks": 12,
+          "question": "Optics",
+          "parts": [
+            "(a) In Young's DSE, the slit separation is 0.5 mm and screen distance is 1 m. Wavelength = 600 nm. Find: (i) fringe width (ii) position of 3rd bright fringe. [6 marks]",
+            "(b) Explain the principle of a laser. Describe the construction and working of He-Ne laser with energy level diagram. [6 marks]"
+          ]
+        },
+        {
+          "no": 8,
+          "marks": 12,
+          "question": "Modern Physics",
+          "parts": [
+            "(a) State de Broglie hypothesis. An electron is accelerated through a potential of 100 V. Find its de Broglie wavelength. [6 marks]",
+            "(b) Explain the photoelectric effect and derive Einstein's photoelectric equation. What is the significance of threshold frequency? [6 marks]"
+          ]
+        },
+        {
+          "no": 9,
+          "marks": 12,
+          "question": "Nuclear Physics",
+          "parts": [
+            "(a) Define radioactive decay. Derive the radioactive decay law N = N₀e^(−λt). Define half-life and mean life. [6 marks]",
+            "(b) Explain nuclear fission and fusion. Calculate the energy released in the fission of ²³⁵U if the mass defect per fission is 0.18 u. (1 u = 931.5 MeV) [6 marks]"
+          ]
+        },
+        {
+          "no": 10,
+          "marks": 12,
+          "question": "Waves & Oscillations",
+          "parts": [
+            "(a) Derive the wave equation for a transverse wave on a string. What factors determine the speed of the wave? [6 marks]",
+            "(b) A string of length 1 m, mass 0.01 kg is fixed at both ends under tension of 200 N. Find the frequencies of the first three harmonics. [6 marks]"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "subject": "Mathematics",
+  "exam_code": "MATH301",
+  "duration": "3 Hours",
+  "max_marks": 100,
+  "date": "2025-04-15",
+  "instructions": [
+    "Attempt ALL questions from Section A and any FOUR from Section B.",
+    "All parts of a question must be attempted together.",
+    "Use of calculator is NOT permitted.",
+    "Answers must be neat and well-structured.",
+    "Show all working clearly for full credit."
+  ],
+  "sections": [
+    {
+      "name": "Section A — Compulsory (40 Marks)",
+      "questions": [
+        {
+          "no": 1,
+          "marks": 10,
+          "question": "Solve the differential equation dy/dx + 2y = e^(3x) with initial condition y(0) = 1.",
+          "parts": []
+        },
+        {
+          "no": 2,
+          "marks": 10,
+          "question": "Find the eigenvalues and eigenvectors of the matrix A = [[4, 1], [2, 3]].",
+          "parts": []
+        },
+        {
+          "no": 3,
+          "marks": 10,
+          "question": "Evaluate the double integral ∬_R (x² + y²) dA where R is the region bounded by x = 0, x = 2, y = 0, y = 3.",
+          "parts": []
+        },
+        {
+          "no": 4,
+          "marks": 10,
+          "question": "Using Lagrange's mean value theorem, prove that |sin a − sin b| ≤ |a − b| for all real numbers a and b.",
+          "parts": []
+        }
+      ]
+    },
+    {
+      "name": "Section B — Attempt any FOUR (60 Marks)",
+      "questions": [
+        {
+          "no": 5,
+          "marks": 15,
+          "question": "Complex Numbers & Fourier Series",
+          "parts": [
+            "(a) Express (3 + 4i)/(2 − i) in the form a + bi. [5 marks]",
+            "(b) Find the modulus and argument of the complex number z = −1 + √3i. [5 marks]",
+            "(c) Find the Fourier series of f(x) = x² on the interval [−π, π]. [5 marks]"
+          ]
+        },
+        {
+          "no": 6,
+          "marks": 15,
+          "question": "Calculus & Applications",
+          "parts": [
+            "(a) Find the area enclosed between the curves y = x² and y = 2x. [5 marks]",
+            "(b) Using partial fractions, evaluate ∫ (3x + 5)/[(x−1)(x²+4)] dx. [5 marks]",
+            "(c) Test the convergence of the series Σ (n² + 1)/(n³ + 2) using appropriate test. [5 marks]"
+          ]
+        },
+        {
+          "no": 7,
+          "marks": 15,
+          "question": "Linear Algebra",
+          "parts": [
+            "(a) Determine the rank of the matrix A = [[1,2,3],[4,5,6],[7,8,9]]. [5 marks]",
+            "(b) Solve the system: 2x + y − z = 8, x − y + z = −3, x + y − z = 5 using Cramer's Rule. [5 marks]",
+            "(c) Diagonalize the matrix B = [[6,1],[1,6]] and verify the result. [5 marks]"
+          ]
+        },
+        {
+          "no": 8,
+          "marks": 15,
+          "question": "Probability & Statistics",
+          "parts": [
+            "(a) A bag contains 5 red, 4 blue, and 3 green balls. Find the probability of drawing 2 red and 1 blue ball. [5 marks]",
+            "(b) The mean and variance of a binomial distribution are 4 and 3 respectively. Find P(X ≥ 1). [5 marks]",
+            "(c) Fit a Poisson distribution to the data: X: 0 1 2 3 4; f: 123 59 14 3 1. [5 marks]"
+          ]
+        },
+        {
+          "no": 9,
+          "marks": 15,
+          "question": "Numerical Methods",
+          "parts": [
+            "(a) Using Newton-Raphson method, find a root of x³ − x − 1 = 0 (start with x₀ = 1.5, do 3 iterations). [5 marks]",
+            "(b) Apply Simpson's 1/3 rule to evaluate ∫₀¹ 1/(1+x²) dx with n = 4 strips. [5 marks]",
+            "(c) Solve the system using Gauss-Seidel method (2 iterations): 4x − y = 9, x + 3y = 11. [5 marks]"
+          ]
+        },
+        {
+          "no": 10,
+          "marks": 15,
+          "question": "Vector Calculus",
+          "parts": [
+            "(a) Find the gradient of f(x,y,z) = x²y + yz³ at the point (1, 2, −1). [5 marks]",
+            "(b) Verify Stokes' theorem for F = (y,z,x) over the surface of the cube 0 ≤ x,y,z ≤ 1 (top face). [5 marks]",
+            "(c) Evaluate the line integral ∫_C (x² + y²) ds where C is the circle x² + y² = 4. [5 marks]"
+          ]
+        }
+      ]
+    }
+  ]
+}

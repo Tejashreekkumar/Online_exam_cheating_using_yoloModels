@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students | AI ProctorGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-eye"></i><span>AI ProctorGuard</span></div>
+    <div class="nav-links">
+      <a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-bar"></i> Dashboard</a>
+      <a href="{{ url_for('cctv') }}"><i class="fas fa-video"></i> CCTV</a>
+      <a href="{{ url_for('admin_students') }}" class="active"><i class="fas fa-users"></i> Students</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-header">
+      <div>
+        <h1><i class="fas fa-users"></i> Registered Students</h1>
+        <p>Manage all registered student accounts and exam assignments</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-outline" onclick="exportStudents()">
+          <i class="fas fa-download"></i> Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="kpi-row" style="margin-bottom: 24px;">
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fas fa-users"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ students|length }}</span>
+          <span class="kpi-lbl">Total Students</span>
+        </div>
+      </div>
+      {% set subj_counts = {} %}
+      {% for s in students %}
+        {% if s.exam in subj_counts %}
+          {% set _ = subj_counts.update({s.exam: subj_counts[s.exam] + 1}) %}
+        {% else %}
+          {% set _ = subj_counts.update({s.exam: 1}) %}
+        {% endif %}
+      {% endfor %}
+      {% for subj, cnt in subj_counts.items() %}
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fas fa-book"></i></div>
+        <div class="kpi-info">
+          <span class="kpi-val">{{ cnt }}</span>
+          <span class="kpi-lbl">{{ subj }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Search -->
+    <div style="margin-bottom: 16px;">
+      <input type="text" id="search-input" placeholder="🔍  Search by name, username, roll number, department..."
+             class="input-dark" style="width: 100%; max-width: 500px;"
+             oninput="filterTable(this.value)">
+    </div>
+
+    <!-- Students Table -->
+    <div class="logs-section">
+      <h3><i class="fas fa-list"></i> All Registered Students</h3>
+      <div class="logs-table-wrapper">
+        <table class="logs-table" id="students-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Roll Number</th>
+              <th>Department</th>
+              <th>Exam Subject</th>
+              <th>Registered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if students %}
+              {% for s in students %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td><code style="color: var(--neon-cyan); font-size: 0.78rem;">{{ s.id }}</code></td>
+                <td><strong>{{ s.name }}</strong></td>
+                <td>{{ s.username }}</td>
+                <td style="color: var(--text-muted); font-size: 0.82rem;">{{ s.email }}</td>
+                <td>
+                  <span class="detect-badge badge-blue">{{ s.roll_number }}</span>
+                </td>
+                <td style="color: var(--text-muted);">{{ s.department }}</td>
+                <td>
+                  {% if s.exam == 'Mathematics' %}
+                  <span class="detect-badge badge-blue">{{ s.exam }}</span>
+                  {% elif s.exam == 'Physics' %}
+                  <span class="detect-badge badge-orange">{{ s.exam }}</span>
+                  {% elif s.exam == 'Chemistry' %}
+                  <span class="detect-badge badge-red">{{ s.exam }}</span>
+                  {% else %}
+                  <span class="detect-badge" style="background:rgba(169,220,118,0.12); color:var(--neon-green); border:1px solid rgba(169,220,118,0.3);">{{ s.exam }}</span>
+                  {% endif %}
+                </td>
+                <td style="font-size: 0.8rem; color: var(--text-muted);">
+                  {{ s.registered_at[:10] if s.registered_at else '—' }}
+                </td>
+                <td>
+                  <form method="POST" action="{{ url_for('delete_student', student_id=s.id) }}"
+                        onsubmit="return confirm('Remove student {{ s.name }}? This cannot be undone.')">
+                    <button type="submit" class="btn btn-sm btn-red" style="padding: 4px 10px; font-size: 0.75rem;">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="10" class="table-empty"><i class="fas fa-user-slash"></i> No students registered yet</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script>
+    function filterTable(query) {
+      const q = query.toLowerCase();
+      const rows = document.querySelectorAll('#students-table tbody tr');
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function exportStudents() {
+      fetch('/api/students').then(r => r.json()).then(data => {
+        const headers = ['ID','Name','Username','Email','Roll Number','Department','Exam','Registered'];
+        const rows = data.map(s => [
+          s.id, s.name, s.username, s.email,
+          s.roll_number, s.department, s.exam,
+          s.registered_at ? s.registered_at.slice(0,10) : ''
+        ]);
+        const csv = [headers, ...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'students.csv';
+        a.click();
+      });
+    }
+  </script>
+</body>
+</html>

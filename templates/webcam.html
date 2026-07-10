@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Monitoring | AI ProctorGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="monitoring-page">
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-eye"></i><span>AI ProctorGuard</span></div>
+    <div class="nav-center">
+      <div class="session-info">
+        <span><i class="fas fa-user"></i> {{ student_name }}</span>
+        <span><i class="fas fa-book"></i> {{ exam_name }}</span>
+        <span class="session-timer" id="session-timer"><i class="fas fa-clock"></i> 00:00:00</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <span class="status-badge" id="status-badge"><i class="fas fa-circle"></i> MONITORING</span>
+      <a href="{{ url_for('logout') }}" class="btn btn-sm"><i class="fas fa-sign-out-alt"></i> End Session</a>
+    </div>
+  </nav>
+
+  <div id="fullscreen-warning" class="fullscreen-warning hidden">
+    <i class="fas fa-exclamation-triangle"></i>
+    Please return to fullscreen mode! Exiting fullscreen during exam is not allowed.
+  </div>
+
+  <div id="tab-warning" class="tab-warning hidden">
+    <i class="fas fa-eye-slash"></i> TAB SWITCH DETECTED — This has been logged!
+  </div>
+
+  <div class="monitoring-layout">
+    <div class="video-panel">
+      <div class="video-header">
+        <h2><i class="fas fa-video"></i> Live Webcam Feed</h2>
+        <div class="video-controls">
+          <button class="btn btn-sm btn-green" id="start-btn" onclick="startDetection()">
+            <i class="fas fa-play"></i> Start Detection
+          </button>
+          <button class="btn btn-sm btn-red hidden" id="stop-btn" onclick="stopDetection()">
+            <i class="fas fa-stop"></i> Stop
+          </button>
+          <button class="btn btn-sm btn-outline" onclick="toggleFullscreen()">
+            <i class="fas fa-expand"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="video-wrapper" id="video-wrapper">
+        <video id="webcam-video" autoplay muted playsinline></video>
+        <canvas id="detection-canvas"></canvas>
+        <div class="video-overlay" id="video-overlay">
+          <i class="fas fa-camera"></i>
+          <p>Click "Start Detection" to begin monitoring</p>
+        </div>
+        <div class="alert-overlay hidden" id="alert-overlay">
+          <div class="alert-text">⚠ CHEATING DETECTED</div>
+        </div>
+        <div class="corner-tl"></div>
+        <div class="corner-tr"></div>
+        <div class="corner-bl"></div>
+        <div class="corner-br"></div>
+      </div>
+
+      <div class="video-footer">
+        <span id="fps-counter">FPS: —</span>
+        <span id="detection-count">Detections: 0</span>
+        <span id="model-status">Model: Loading...</span>
+      </div>
+    </div>
+
+    <div class="sidebar-panel">
+      <div class="sidebar-section">
+        <h3><i class="fas fa-exclamation-triangle"></i> Live Alerts</h3>
+        <div class="alerts-feed" id="alerts-feed">
+          <div class="no-alerts"><i class="fas fa-check-circle"></i> No alerts yet</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3><i class="fas fa-chart-bar"></i> Session Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="total-detections">0</span>
+            <span class="stat-lbl">Total Alerts</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="phone-count">0</span>
+            <span class="stat-lbl">Phone Detected</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="book-count">0</span>
+            <span class="stat-lbl">Book/Paper</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="person-count">0</span>
+            <span class="stat-lbl">Multi-Person</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3><i class="fas fa-shield-alt"></i> Integrity Rules</h3>
+        <ul class="rules-list">
+          <li class="rule-ok" id="rule-tab"><i class="fas fa-circle"></i> No Tab Switching</li>
+          <li class="rule-ok" id="rule-fullscreen"><i class="fas fa-circle"></i> Fullscreen Mode</li>
+          <li class="rule-ok" id="rule-phone"><i class="fas fa-circle"></i> No Mobile Phone</li>
+          <li class="rule-ok" id="rule-person"><i class="fas fa-circle"></i> Single Person</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3><i class="fas fa-history"></i> Detection Log</h3>
+        <div class="detection-log" id="detection-log">
+          <p class="log-empty">No detections recorded</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="alert-sound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/alert.wav') }}" type="audio/wav">
+  </audio>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+</body>
+</html>

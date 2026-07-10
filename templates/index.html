@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Exam Cheating Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-eye"></i>
+      <span>AI ProctorGuard</span>
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="{{ url_for('student_login') }}"><i class="fas fa-camera"></i> Student Login</a>
+      <a href="{{ url_for('admin_login') }}"><i class="fas fa-shield-alt"></i> Admin</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-brain"></i> Powered by YOLOv11 AI</div>
+      <h1>AI-BASED ONLINE EXAM<br><span class="gradient-text">CHEATING DETECTION</span></h1>
+      <p class="hero-sub">Real-time intelligent proctoring system using deep learning to ensure academic integrity during online examinations.</p>
+      <div class="hero-btns">
+        <a href="{{ url_for('student_register') }}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register for Exam</a>
+        <a href="{{ url_for('student_login') }}" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Student Login</a>
+        <a href="{{ url_for('admin_login') }}" class="btn btn-outline"><i class="fas fa-shield-alt"></i> Admin</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num" id="stat-alerts">—</span><span>Alerts Today</span></div>
+        <div class="stat-item"><span class="stat-num" id="stat-sessions">{{ student_count }}</span><span>Registered Students</span></div>
+        <div class="stat-item"><span class="stat-num">4</span><span>Exam Subjects</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="detection-demo">
+        <div class="demo-screen">
+          <div class="demo-feed">
+            <div class="demo-person"></div>
+            <div class="bbox bbox-person"><span class="bbox-label">Person 0.97</span></div>
+            <div class="bbox bbox-phone"><span class="bbox-label">Cell Phone 0.89</span></div>
+          </div>
+          <div class="demo-alert pulse-border">⚠ CHEATING DETECTED</div>
+        </div>
+        <div class="scan-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2 class="section-title">System <span class="gradient-text">Capabilities</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-camera"></i></div>
+        <h3>Live Webcam Monitoring</h3>
+        <p>Real-time video capture with frame-by-frame YOLOv11 detection. Detects suspicious activities instantly.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Real-time inference</li>
+          <li><i class="fas fa-check"></i> Bounding box overlay</li>
+          <li><i class="fas fa-check"></i> Auto screenshot</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-video"></i></div>
+        <h3>CCTV Footage Analysis</h3>
+        <p>Upload recorded footage or connect IP cameras for comprehensive monitoring and suspicious activity timelines.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> MP4/AVI/MOV support</li>
+          <li><i class="fas fa-check"></i> IP camera streaming</li>
+          <li><i class="fas fa-check"></i> Activity timeline</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+        <h3>Instant Alert System</h3>
+        <p>Multi-channel alerts including audio alarms, visual overlays, and detailed event logging with timestamps.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Audio alarm</li>
+          <li><i class="fas fa-check"></i> Red warning overlay</li>
+          <li><i class="fas fa-check"></i> Event logging</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Analytics Dashboard</h3>
+        <p>Comprehensive reporting with frequency graphs, student-wise monitoring, and exportable session logs.</p>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Detection charts</li>
+          <li><i class="fas fa-check"></i> Student reports</li>
+          <li><i class="fas fa-check"></i> Export logs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="detects-section">
+    <h2 class="section-title">What the System <span class="gradient-text">Detects</span></h2>
+    <div class="detects-grid">
+      <div class="detect-item"><i class="fas fa-mobile-alt"></i><span>Mobile Phone</span></div>
+      <div class="detect-item"><i class="fas fa-book"></i><span>Books / Notes</span></div>
+      <div class="detect-item"><i class="fas fa-users"></i><span>Multiple Persons</span></div>
+      <div class="detect-item"><i class="fas fa-laptop"></i><span>Laptop / Tablet</span></div>
+      <div class="detect-item"><i class="fas fa-headphones"></i><span>Earphones</span></div>
+      <div class="detect-item"><i class="fas fa-clock"></i><span>Smart Watch</span></div>
+      <div class="detect-item"><i class="fas fa-file-alt"></i><span>Cheat Sheets</span></div>
+      <div class="detect-item"><i class="fas fa-eye-slash"></i><span>Looking Away</span></div>
+    </div>
+  </section>
+
+  <section class="yolo-section">
+    <h2 class="section-title">About <span class="gradient-text">YOLOv11</span></h2>
+    <div class="yolo-content">
+      <div class="yolo-info">
+        <h3><i class="fas fa-brain"></i> You Only Look Once</h3>
+        <p>YOLO (You Only Look Once) is a state-of-the-art, real-time object detection algorithm. Unlike traditional detection methods that examine multiple regions separately, YOLO processes the entire image in a single forward pass through the neural network.</p>
+        <div class="yolo-stats">
+          <div class="yolo-stat"><span>45+ FPS</span><small>Real-time Speed</small></div>
+          <div class="yolo-stat"><span>57.1 mAP</span><small>COCO Accuracy</small></div>
+          <div class="yolo-stat"><span>11M</span><small>Parameters</small></div>
+        </div>
+        <h4>Applications:</h4>
+        <ul class="yolo-apps">
+          <li><i class="fas fa-shield-alt"></i> Surveillance Systems</li>
+          <li><i class="fas fa-car"></i> Autonomous Driving</li>
+          <li><i class="fas fa-heartbeat"></i> Medical Imaging</li>
+          <li><i class="fas fa-graduation-cap"></i> Online Proctoring</li>
+        </ul>
+      </div>
+      <div class="yolo-diagram">
+        <div class="yolo-pipeline">
+          <div class="pipe-step"><i class="fas fa-image"></i><span>Input Image</span></div>
+          <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipe-step"><i class="fas fa-network-wired"></i><span>CNN Backbone</span></div>
+          <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipe-step"><i class="fas fa-th"></i><span>Grid Detection</span></div>
+          <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipe-step active"><i class="fas fa-crosshairs"></i><span>Bounding Boxes</span></div>
+        </div>
+        <p class="pipe-note">Single forward pass → Real-time results</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand"><i class="fas fa-eye"></i> AI ProctorGuard</div>
+      <p>Intelligent Exam Proctoring System | Powered by YOLOv11</p>
+      <div class="footer-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('student_login') }}">Webcam</a>
+        <a href="{{ url_for('admin_login') }}">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script>
+    fetch('/api/stats').then(r => r.json()).then(data => {
+      document.getElementById('stat-alerts').textContent = data.today_alerts || 0;
+    }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCTV Analysis | AI ProctorGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="monitoring-page">
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-eye"></i><span>AI ProctorGuard</span></div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+      <a href="{{ url_for('webcam') }}"><i class="fas fa-camera"></i> Webcam</a>
+      <a href="{{ url_for('cctv') }}" class="active"><i class="fas fa-video"></i> CCTV</a>
+      <a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-bar"></i> Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="btn btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-content">
+    <div class="page-header">
+      <h1><i class="fas fa-video"></i> CCTV Footage Analysis</h1>
+      <p>Upload recorded footage or connect IP cameras for automated cheating detection</p>
+    </div>
+
+    <div class="cctv-layout">
+      <div class="cctv-controls-panel">
+        <div class="panel-card">
+          <h3><i class="fas fa-upload"></i> Upload Video</h3>
+          <div class="upload-zone" id="upload-zone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drop video file here or click to browse</p>
+            <small>Supports: MP4, AVI, MOV, MKV, WEBM</small>
+            <input type="file" id="video-file" accept=".mp4,.avi,.mov,.mkv,.webm" style="display:none">
+          </div>
+          <div class="upload-progress hidden" id="upload-progress">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span id="upload-status">Uploading...</span>
+          </div>
+          <button class="btn btn-primary btn-full" id="upload-btn" onclick="uploadVideo()">
+            <i class="fas fa-upload"></i> Upload & Analyze
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <h3><i class="fas fa-wifi"></i> IP Camera Stream</h3>
+          <div class="form-group">
+            <label>Camera URL / RTSP Stream</label>
+            <input type="text" id="ip-url" placeholder="rtsp://192.168.1.100:554/stream" class="input-dark">
+          </div>
+          <button class="btn btn-outline btn-full" onclick="connectIPCamera()">
+            <i class="fas fa-plug"></i> Connect Camera
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <h3><i class="fas fa-sliders-h"></i> Detection Settings</h3>
+          <div class="setting-row">
+            <label>Confidence Threshold</label>
+            <input type="range" min="0.1" max="0.9" step="0.05" value="0.5" id="conf-slider"
+                   oninput="document.getElementById('conf-val').textContent=this.value">
+            <span id="conf-val">0.50</span>
+          </div>
+          <div class="setting-row">
+            <label>Alert Sensitivity</label>
+            <select class="input-dark" id="sensitivity">
+              <option value="high">High (catch everything)</option>
+              <option value="medium" selected>Medium (balanced)</option>
+              <option value="low">Low (only clear violations)</option>
+            </select>
+          </div>
+          <div class="toggle-row">
+            <label>Phone Detection</label>
+            <label class="toggle"><input type="checkbox" checked id="det-phone"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Book/Paper Detection</label>
+            <label class="toggle"><input type="checkbox" checked id="det-book"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Multi-Person Detection</label>
+            <label class="toggle"><input type="checkbox" checked id="det-multi"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="cctv-main">
+        <div class="video-header">
+          <h2><i class="fas fa-tv"></i> CCTV Feed</h2>
+          <div class="video-controls">
+            <button class="btn btn-sm btn-green" onclick="startCCTV()" id="cctv-start">
+              <i class="fas fa-play"></i> Start Analysis
+            </button>
+            <button class="btn btn-sm btn-red hidden" onclick="stopCCTV()" id="cctv-stop">
+              <i class="fas fa-stop"></i> Stop
+            </button>
+          </div>
+        </div>
+
+        <div class="video-wrapper" id="cctv-wrapper">
+          <img id="cctv-stream" src="" alt="CCTV Feed" style="display:none; width:100%; height:100%; object-fit:contain;">
+          <div class="video-overlay" id="cctv-overlay">
+            <i class="fas fa-video"></i>
+            <p>Upload a video or connect an IP camera to begin analysis</p>
+          </div>
+          <div class="alert-overlay hidden" id="cctv-alert"></div>
+          <div class="corner-tl"></div>
+          <div class="corner-tr"></div>
+          <div class="corner-bl"></div>
+          <div class="corner-br"></div>
+        </div>
+
+        <div class="timeline-section">
+          <h3><i class="fas fa-stream"></i> Suspicious Activity Timeline</h3>
+          <div class="timeline" id="cctv-timeline">
+            <div class="timeline-empty"><i class="fas fa-clock"></i> No events recorded yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="alert-sound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/alert.wav') }}" type="audio/wav">
+  </audio>
+
+  <script src="{{ url_for('static', filename='js/background.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cctv.js') }}"></script>
+</body>
+</html>

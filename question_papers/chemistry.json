@@ -1,0 +1,106 @@
+{
+  "subject": "Chemistry",
+  "exam_code": "CHEM303",
+  "duration": "3 Hours",
+  "max_marks": 100,
+  "date": "2025-04-17",
+  "instructions": [
+    "Attempt ALL questions. Internal choices are provided.",
+    "Draw structural formulas and reaction mechanisms wherever required.",
+    "Balanced equations are mandatory for full marks.",
+    "Use periodic table data as provided.",
+    "Atomic masses: H=1, C=12, N=14, O=16, Na=23, Cl=35.5, Fe=56"
+  ],
+  "sections": [
+    {
+      "name": "Section A — Compulsory (30 Marks)",
+      "questions": [
+        {
+          "no": 1,
+          "marks": 10,
+          "question": "Physical Chemistry",
+          "parts": [
+            "(a) Define rate of reaction. Derive the integrated rate law for a first-order reaction. [4 marks]",
+            "(b) The half-life of a first-order reaction is 40 minutes. Find the rate constant and the time for 80% completion. [3 marks]",
+            "(c) State Raoult's law. Distinguish between ideal and non-ideal solutions with examples. [3 marks]"
+          ]
+        },
+        {
+          "no": 2,
+          "marks": 10,
+          "question": "Inorganic Chemistry",
+          "parts": [
+            "(a) Explain the periodic trends in ionization energy. Why does oxygen have a lower first ionization energy than nitrogen? [4 marks]",
+            "(b) Write the IUPAC name and draw the structure of [Co(NH₃)₄Cl₂]Cl. Identify its isomers. [3 marks]",
+            "(c) What is the role of catalysts in industrial processes? Give two examples with reactions. [3 marks]"
+          ]
+        },
+        {
+          "no": 3,
+          "marks": 10,
+          "question": "Organic Chemistry",
+          "parts": [
+            "(a) Explain SN1 and SN2 mechanisms with stereochemical implications. [5 marks]",
+            "(b) Give the products of the following reactions: (i) Benzene + Br₂ in presence of FeBr₃ (ii) Toluene + KMnO₄/H⁺ (iii) Aniline + HCl [3 marks]",
+            "(c) What is Markovnikov's rule? Explain with addition of HBr to propene. [2 marks]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Section B — Choose One from Each Pair (70 Marks)",
+      "questions": [
+        {
+          "no": 4,
+          "marks": 14,
+          "question": "Thermodynamics (Answer ONE)",
+          "parts": [
+            "(a) Define Gibbs free energy. Derive the relation ΔG = ΔH − TΔS. Under what conditions is a reaction spontaneous? Explain with a thermodynamic diagram. [14 marks]",
+            "OR",
+            "(b) State Hess's law. Calculate the standard enthalpy of formation of CO₂ from the following data: C + O₂ → CO₂ (ΔH = −393 kJ/mol); CO + ½O₂ → CO₂ (ΔH = −283 kJ/mol); C + ½O₂ → CO (ΔH = −110 kJ/mol). [14 marks]"
+          ]
+        },
+        {
+          "no": 5,
+          "marks": 14,
+          "question": "Electrochemistry (Answer ONE)",
+          "parts": [
+            "(a) Derive the Nernst equation. Calculate the EMF of the cell Zn|Zn²⁺(0.01M)||Cu²⁺(1M)|Cu given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V. [14 marks]",
+            "OR",
+            "(b) Explain the construction and working of a Lead-Acid battery. What are the reactions at cathode and anode during charging and discharging? [14 marks]"
+          ]
+        },
+        {
+          "no": 6,
+          "marks": 14,
+          "question": "Organic Synthesis (Answer ONE)",
+          "parts": [
+            "(a) Starting from benzene, show how you would synthesise (i) Nitrobenzene (ii) Aniline (iii) Diazonium salt (iv) Azo dye. Give all intermediate steps with reagents. [14 marks]",
+            "OR",
+            "(b) Explain the mechanism of the aldol condensation reaction. Give two industrial applications. How does cross-aldol condensation differ from simple aldol? Illustrate with examples. [14 marks]"
+          ]
+        },
+        {
+          "no": 7,
+          "marks": 14,
+          "question": "Polymers & Biomolecules (Answer ONE)",
+          "parts": [
+            "(a) Classify polymers based on: (i) Source (ii) Structure (iii) Mode of polymerisation. Give two examples in each category. Explain addition polymerisation with the mechanism for polyethylene formation. [14 marks]",
+            "OR",
+            "(b) Describe the structure of DNA using the Watson-Crick model. How does DNA replicate? What is the role of RNA in protein synthesis? [14 marks]"
+          ]
+        },
+        {
+          "no": 8,
+          "marks": 14,
+          "question": "Industrial & Environmental Chemistry (Answer ONE)",
+          "parts": [
+            "(a) Describe the Haber process for synthesis of ammonia. Give: (i) Chemical equation (ii) Conditions (iii) Optimization strategy (iv) Uses of ammonia in industry. [14 marks]",
+            "OR",
+            "(b) What are the major air pollutants? Explain the mechanism of acid rain formation and its effects on the environment and buildings. Suggest preventive measures. [14 marks]"
+          ]
+        }
+      ]
+    }
+  ]
+}
